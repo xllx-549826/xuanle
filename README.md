@@ -92,3 +92,7 @@ npm run tauri build    # 打包发布版（NSIS 安装包 + 独立 exe）
 ```bash
 python tools/gen_icon.py && npx tauri icon app-icon.png
 ```
+
+## 许可证
+
+[MIT](LICENSE)
