@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Xuanle</title>
+    <script type="module" src="/src/main.ts" defer></script>
+  </head>
+
+  <body class="popup">
+    <div class="panel">
+      <div class="search">
+        <span class="search-icon" id="search-icon"></span>
+        <input
+          id="search"
+          placeholder="搜索历史…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+      </div>
+      <div id="list" class="list"></div>
+      <div id="empty" class="empty" hidden></div>
+      <div class="footer" id="footer"></div>
+    </div>
+    <style id="custom-css"></style>
+  </body>
+</html>
