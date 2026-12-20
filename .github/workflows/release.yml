@@ -1,0 +1,47 @@
+name: Build installer
+
+# 推送 v* 标签（或手动触发）时，在 GitHub 的 Windows 服务器上编译并生成 NSIS 安装包。
+# 产物先进入「草稿」Release，人工确认后再发布。
+# 开发者的电脑不需要安装 Rust 或 Visual Studio。
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build installer
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: v__VERSION__
+          releaseName: "Xuanle v__VERSION__"
+          releaseBody: "Windows 安装包：下载 `Xuanle_x.y.z_x64-setup.exe` 双击安装（Windows 10/11 64 位）。\n\n未做代码签名，首次运行若出现 SmartScreen 提示，点「更多信息 → 仍要运行」。\n\n剪切板历史只保存在本机 `%APPDATA%\\com.xuanle.app\\`，不会上传。"
+          releaseDraft: true
+          prerelease: false
+          args: ${{ github.event_name == 'workflow_dispatch' && '--target x86_64-pc-windows-msvc' || '' }}

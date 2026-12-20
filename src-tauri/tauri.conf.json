@@ -55,6 +55,10 @@
   "bundle": {
     "active": true,
     "targets": ["nsis"],
+    "publisher": "xllx-549826",
+    "copyright": "Copyright (c) 2026 xllx-549826. MIT License.",
+    "shortDescription": "轻量全局剪切板工具",
+    "longDescription": "Xuanle —— Windows 剪切板管理工具：文字 / 图片 / 文件历史、搜索、置顶、隐私忽略名单、托盘与可自定义主题。",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

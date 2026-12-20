@@ -2,6 +2,13 @@
 
 Windows 剪切板管理工具，基于 [Tauri 2](https://tauri.app/)。内存占用约 50-80MB，成品体积约 5-10MB。
 
+## 下载安装
+
+到 [Releases](https://github.com/xllx-549826/xuanle/releases) 下载 `Xuanle_x.y.z_x64-setup.exe`，双击安装即可（仅支持 Windows 10/11 64 位）。
+
+- 安装包未做代码签名，首次运行时 Windows SmartScreen 可能提示「已保护你的电脑」，点「更多信息 → 仍要运行」即可。
+- 历史记录只保存在你自己的电脑上（`%APPDATA%\com.xuanle.app\`），为**本地明文存储**，不会上传到任何地方；请勿把该目录里的文件发给别人。
+
 ## 功能
 
 - 🌐 **任意界面呼出**：全局快捷键（默认 `Ctrl+Shift+V`，可改），弹出面板跟随鼠标光标
